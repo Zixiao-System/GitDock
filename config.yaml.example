@@ -1,0 +1,43 @@
+server:
+  port: 8080
+  read_timeout: 30
+  write_timeout: 30
+
+database:
+  # Database type: "postgres" or "mssql"
+  type: postgres
+
+  postgresql:
+    host: localhost
+    port: 5432
+    user: gitdock
+    password: gitdock_password
+    database: gitdock
+    ssl_mode: disable
+    max_conns: 10
+    min_conns: 2
+    max_idle_time: 300
+
+  mssql:
+    host: localhost
+    port: 1433
+    user: sa
+    password: YourStrong@Password
+    database: gitdock
+    encrypt: false
+    max_conns: 10
+    max_idle_time: 300
+
+jwt:
+  secret: change-me-in-production-to-a-secure-random-string
+  expiration_hours: 24
+
+git:
+  repo_path: ./repositories
+  max_repo_size_mb: 500
+
+ci:
+  enabled: true
+  max_concurrent_jobs: 5
+  workspace_path: ./ci-workspace
+  default_timeout_minutes: 30

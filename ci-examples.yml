@@ -1,0 +1,129 @@
+# GitDock CI Configuration Example
+# This file shows how to configure CI/CD pipelines in GitDock
+
+# Simple build and test pipeline
+name: Build and Test
+
+# Trigger on push to main branch
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Define jobs
+jobs:
+  build:
+    steps:
+      - name: Checkout code
+        run: echo "Code is automatically checked out"
+
+      - name: Install dependencies
+        run: |
+          go mod download
+          go mod verify
+
+      - name: Build application
+        run: |
+          CGO_ENABLED=1 go build -o bin/app ./cmd/server
+
+      - name: Run tests
+        run: go test -v ./...
+
+      - name: Run linter
+        run: |
+          go fmt ./...
+          go vet ./...
+
+  deploy:
+    needs: build
+    steps:
+      - name: Deploy to staging
+        run: |
+          echo "Deploying to staging server..."
+          # Add your deployment commands here
+
+---
+
+# Advanced pipeline with multiple stages
+name: Advanced Pipeline
+
+stages:
+  - test
+  - build
+  - deploy
+
+test:
+  stage: test
+  steps:
+    - name: Unit tests
+      run: go test -v -race -coverprofile=coverage.txt ./...
+
+    - name: Integration tests
+      run: go test -v -tags=integration ./...
+
+build:
+  stage: build
+  steps:
+    - name: Build binary
+      run: |
+        CGO_ENABLED=1 GOOS=linux GOARCH=amd64 go build -o bin/app ./cmd/server
+
+    - name: Build Docker image
+      run: docker build -t myapp:latest .
+
+deploy:
+  stage: deploy
+  only:
+    - main
+  steps:
+    - name: Deploy to production
+      run: |
+        docker-compose down
+        docker-compose up -d
+
+---
+
+# Simple example for Node.js project
+name: Node.js CI
+
+jobs:
+  test:
+    steps:
+      - name: Setup Node.js
+        run: |
+          curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
+          apt-get install -y nodejs
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+---
+
+# Python project example
+name: Python CI
+
+jobs:
+  test:
+    steps:
+      - name: Setup Python
+        run: |
+          apt-get update
+          apt-get install -y python3 python3-pip
+
+      - name: Install dependencies
+        run: pip3 install -r requirements.txt
+
+      - name: Run tests
+        run: pytest tests/
+
+      - name: Run linter
+        run: |
+          flake8 .
+          black --check .

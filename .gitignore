@@ -1,0 +1,46 @@
+# Binaries
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+gitdock
+
+# Test and coverage
+*.test
+*.out
+coverage.txt
+
+# Go workspace file
+go.work
+
+# Dependencies
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Application data
+repositories/
+ci-workspace/
+*.log
+
+# Configuration
+config.yaml
+!config.yaml.example
+
+# Database
+*.db
+*.sqlite
+
+# Temporary files
+tmp/
+temp/
