@@ -9,13 +9,15 @@ GitDock is a lightweight, self-hosted Git repository management platform designe
 - **Issue Tracking**: Bug tracking and task management with labels, priorities, and comments
 - **CI/CD Pipeline**: Automated build, test, and deployment workflows
 - **Multi-Database Support**: Runtime-switchable PostgreSQL and MSSQL support
-- **RESTful API**: Complete REST API for all operations (no frontend included)
+- **RESTful API**: Complete REST API for all operations
+- **Modern Web UI**: Vue 3 + MDUI (Material Design 3) frontend with dark mode support
 - **High Performance**: Core Git operations powered by libgit2 (C library) via CGO
 - **Low Resource Usage**: Optimized for 1GB RAM environments
 
 ## Architecture
 
 - **Backend**: Go 1.21+ (HTTP server, business logic)
+- **Frontend**: Vue 3 + MDUI (Material Design 3)
 - **Git Engine**: C language + libgit2 (via CGO for performance-critical operations)
 - **Database**: PostgreSQL or MSSQL (runtime configurable)
 - **Authentication**: JWT tokens with bcrypt password hashing
@@ -25,6 +27,7 @@ GitDock is a lightweight, self-hosted Git repository management platform designe
 
 ### Runtime
 - Go 1.21 or higher
+- Node.js 18+ (for frontend development)
 - libgit2 (system library)
 - PostgreSQL 12+ or MSSQL Server 2019+
 - 1GB RAM minimum (optimized for AWS t2.micro)
@@ -34,6 +37,7 @@ GitDock is a lightweight, self-hosted Git repository management platform designe
 - GCC or compatible C compiler
 - pkg-config
 - libgit2-dev
+- npm or yarn (for frontend)
 
 ## Quick Start with Docker
 
@@ -142,6 +146,36 @@ make run
 # Or in development mode
 make dev
 ```
+
+## Frontend Development
+
+The web UI is built with Vue 3 and MDUI (Material Design 3).
+
+### Setup Frontend
+
+```bash
+# Navigate to web directory
+cd web
+
+# Install dependencies
+npm install
+
+# Start development server (with API proxy)
+npm run dev
+```
+
+The frontend will be available at `http://localhost:3000` and will proxy API requests to the backend at `http://localhost:8080`.
+
+### Build Frontend for Production
+
+```bash
+cd web
+npm run build
+```
+
+The built files will be in `web/dist/` directory. You can serve them with any static file server or integrate with the Go backend.
+
+For detailed frontend documentation, see [web/README.md](web/README.md).
 
 ## Database Setup
 
@@ -386,6 +420,16 @@ gitdock/
 │       ├── gitcore.h    # C header
 │       ├── gitcore.c    # C implementation
 │       └── gitcore.go   # Go CGO bindings
+├── web/                 # Frontend (Vue 3 + MDUI)
+│   ├── src/             # Vue source files
+│   │   ├── assets/      # Styles and static files
+│   │   ├── components/  # Reusable components
+│   │   ├── router/      # Vue Router configuration
+│   │   ├── services/    # API services
+│   │   ├── stores/      # Pinia state management
+│   │   └── views/       # Page components
+│   ├── package.json     # Frontend dependencies
+│   └── vite.config.js   # Vite configuration
 ├── config.yaml.example  # Example configuration
 ├── Dockerfile           # Docker build configuration
 ├── docker-compose.yml   # Docker Compose setup
@@ -419,7 +463,6 @@ make build
 
 As a lightweight GitLab alternative, GitDock focuses on core features:
 
-- No web UI (API only - you can build your own frontend)
 - Basic CI/CD (no complex pipeline visualization)
 - No built-in package registry
 - No wiki or pages hosting
